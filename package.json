@@ -1,0 +1,13 @@
+{
+  "name": "gemma-hackathon",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "dev": "pnpm --filter @gemma/client start",
+    "dev:web": "pnpm --filter @gemma/client web",
+    "typecheck": "pnpm --filter @gemma/client typecheck && pnpm --filter @gemma/contracts typecheck",
+    "lint": "pnpm --filter @gemma/client lint",
+    "test": "pnpm --filter @gemma/client test"
+  }
+}

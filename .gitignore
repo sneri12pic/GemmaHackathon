@@ -1,0 +1,20 @@
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+
+# Expo and build output
+.expo/
+dist/
+web-build/
+
+# Environment and local tooling
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+
+# Python API
+__pycache__/
+*.py[cod]
+.venv/
