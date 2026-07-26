@@ -24,3 +24,9 @@ packages/design-system Platform-neutral design tokens
 2. Run `pnpm dev:web` for the browser or `pnpm dev` to choose a target.
 
 The current route is the first onboarding step. Its Continue action is intentionally not wired to navigation yet; the next onboarding routes should be added only once their product copy and acceptance criteria are agreed.
+
+## Onboarding REST resources
+
+`POST /api/v1/onboarding-sessions` creates a draft. Update its source and preferences with `PUT /api/v1/onboarding-sessions/{id}/source` and `PUT /api/v1/onboarding-sessions/{id}/preferences`. Finally, `POST /api/v1/onboarding-sessions/{id}/roadmap-generations` queues the Gemma-backed Tree build and returns `202 Accepted`.
+
+Uploaded source files use `POST /api/v1/documents`; pass the returned ID as a `document` source in the onboarding session. This MVP keeps storage and processing behind the endpoint boundary, ready to be replaced by object storage and the ingestion service.
