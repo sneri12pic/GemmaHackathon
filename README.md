@@ -1,6 +1,6 @@
 # GemmaHackathon
 
-A study companion that turns a topic — or a pile of documents, lectures and videos — into a
+A study companion that turns a topic  or a pile of documents, lectures and videos  into a
 visual **Tree Roadmap**, then walks the learner through it with a calm, animated bunny instead
 of a stopwatch.
 
@@ -19,8 +19,8 @@ _(issues #2, #3)_
 
 ### 2. Personalisation
 
-A mandatory onboarding screen captures the learner's preferred explanation style — **Analogies**,
-**Simple Terms**, or **Complex** — saved to the global user profile and used to shape every
+A mandatory onboarding screen captures the learner's preferred explanation style  **Analogies**,
+**Simple Terms**, or **Complex** saved to the global user profile and used to shape every
 later AI response. _(issue #14)_
 ### 3. The Study Room
 
@@ -31,7 +31,7 @@ and drawings. _(issue #4)_
 ### 4. The 10-minute hook
 
 The learner clicks a topic and commits to *just 10 minutes*. A cute animated bunny pushes a
-boulder across the top of the screen — shifting the mood from high-pressure deadline to a
+boulder across the top of the screen shifting the mood from high-pressure deadline to a
 relaxed, shared activity. The bunny is the accountability partner: the boulder's position on the
 bar *is* the session progress. _(issues #6, #11)_
 
