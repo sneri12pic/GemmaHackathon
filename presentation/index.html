@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Study Room — a calm, adaptive learning companion powered by Gemma." />
+    <title>Study Room — Project Presentation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="deck" aria-label="Study Room project presentation">
+      <section class="slide cover is-active" data-title="Study Room">
+        <div class="cover-copy">
+          <p class="kicker">BUILD WITH GEMMA</p>
+          <h1>Study Room</h1>
+          <p class="tagline">A calm, adaptive learning companion<br />that helps people begin, continue, and grow.</p>
+          <div class="cover-pills" aria-label="Core product themes">
+            <span>Learning roadmaps</span><span>Gentle accountability</span><span>Adaptive support</span>
+          </div>
+        </div>
+        <div class="cover-art" aria-hidden="true">
+          <span class="sun"></span>
+          <img src="assets/bunny-boulder.png" alt="" />
+          <span class="ground ground-done"></span><span class="ground ground-next"></span>
+        </div>
+        <p class="source">GemmaHackathon · 2026</p>
+        <aside class="notes">Open with the product promise: less pressure, more forward motion. The bunny is not decoration; it is a calm body-double for focused work.</aside>
+      </section>
+
+      <section class="slide" data-title="The problem">
+        <header><p class="kicker">THE PROBLEM</p><h2>Learning tools often add pressure<br />at the exact moment support is needed.</h2></header>
+        <div class="problem-grid">
+          <article><span class="number">01</span><h3>Starting feels too large</h3><p>Documents and broad topics arrive as an intimidating blank page rather than a first achievable step.</p></article>
+          <article><span class="number">02</span><h3>Timers become threats</h3><p>Visible countdowns can turn focus into a deadline, especially for learners already feeling stuck or overwhelmed.</p></article>
+          <article><span class="number">03</span><h3>Help interrupts agency</h3><p>Opaque nudges and forced review can feel controlling. Learners need support they can understand and choose.</p></article>
+        </div>
+        <blockquote>“Shift the mood from a high-pressure deadline to a relaxed, shared activity.”</blockquote>
+        <p class="source">Product requirements: <a href="https://github.com/sneri12pic/GemmaHackathon/issues/5">Issue #5</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/6">#6</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/11">#11</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/13">#13</a></p>
+        <aside class="notes">Frame the problem around emotional friction, not a lack of content. Existing tools can answer questions but still fail to help the learner do the work.</aside>
+      </section>
+
+      <section class="slide" data-title="The product loop">
+        <header><p class="kicker">THE PRODUCT LOOP</p><h2>From material to momentum.</h2><p class="lede">One continuous workflow turns source content into a plan, a focused space, and a picture of progress.</p></header>
+        <div class="loop" role="list" aria-label="Study Room product flow">
+          <article role="listitem"><span class="loop-icon">1</span><h3>Bring material</h3><p>Topic, PDF, notes, or video</p></article>
+          <span class="arrow">→</span>
+          <article role="listitem" class="gemma-step"><span class="loop-icon">G</span><h3>Build the Tree</h3><p>Gemma structures prerequisites</p></article>
+          <span class="arrow">→</span>
+          <article role="listitem"><span class="loop-icon">3</span><h3>Study calmly</h3><p>Canvas, notes, video, bunny</p></article>
+          <span class="arrow">→</span>
+          <article role="listitem" class="gemma-step"><span class="loop-icon">G</span><h3>Ask for help</h3><p>Hints, explanations, quizzes</p></article>
+          <span class="arrow">→</span>
+          <article role="listitem"><span class="loop-icon">5</span><h3>See growth</h3><p>Confidence stickers and heatmap</p></article>
+        </div>
+        <div class="principles"><span>Autonomy first</span><span>No aggressive timer</span><span>Progress stays visible</span><span>AI appears with purpose</span></div>
+        <p class="source">Workflow from project architecture and Issues <a href="https://github.com/sneri12pic/GemmaHackathon/issues/2">#2</a>–<a href="https://github.com/sneri12pic/GemmaHackathon/issues/16">#16</a></p>
+        <aside class="notes">The important distinction is continuity. This is not a chatbot beside a dashboard; Gemma participates at specific transitions in the learner’s workflow.</aside>
+      </section>
+
+      <section class="slide visual-slide" data-title="Create Tree">
+        <header><div><p class="kicker">CREATE TREE</p><h2>Start with a source.<br />Leave with a plan.</h2></div><p class="side-copy">Upload a document or start manually. The user can edit prompts, add nodes, and refine the result before committing.</p></header>
+        <div class="mockup-stage">
+          <img class="desktop-mockup" src="assets/tree-creation-desktop.png" alt="Desktop Create Tree screen with upload controls, prompt controls, and a generated tree preview" />
+          <img class="mobile-mockup" src="assets/tree-creation-mobile.png" alt="Mobile Create Tree screen" />
+        </div>
+        <p class="source">Design source: GitHub <a href="https://github.com/sneri12pic/GemmaHackathon/issues/2">Issue #2 — Tree Structure</a></p>
+        <aside class="notes">Point out that automatic and manual creation converge on the same editable tree. The user never loses authorship of the plan.</aside>
+      </section>
+
+      <section class="slide" data-title="Gemma builds the roadmap">
+        <header><p class="kicker gemma-label">GEMMA ROLE 01</p><h2>Turn unstructured material into<br />a prerequisite-aware roadmap.</h2></header>
+        <div class="two-col">
+          <div class="pipeline-card">
+            <div><span>01</span><strong>Extract</strong><small>Page-aware text and sections</small></div>
+            <i>↓</i><div><span>02</span><strong>Retrieve</strong><small>Relevant source chunks</small></div>
+            <i>↓</i><div class="gemma-box"><span>G</span><strong>Generate with Gemma</strong><small>Topics, prerequisites, descriptions, source references</small></div>
+            <i>↓</i><div><span>04</span><strong>Validate</strong><small>DAG rules, IDs, cycles, branch bounds</small></div>
+            <i>↓</i><div><span>05</span><strong>Let the learner refine</strong><small>Edit, connect, reorder, approve</small></div>
+          </div>
+          <div class="output-card">
+            <p class="mini-label">STRUCTURED OUTPUT</p>
+            <h3>A roadmap the app can trust</h3>
+            <ul><li>Clear sub-topics</li><li>Prerequisite relationships</li><li>Difficulty and time estimates</li><li>Traceable source references</li><li>Suggested next node</li></ul>
+            <div class="boundary"><strong>Why Gemma?</strong><p>It synthesizes meaning and ambiguous relationships that fixed parsing rules cannot reliably infer.</p></div>
+          </div>
+        </div>
+        <p class="source">Architecture: document → roadmap → active study session → adaptive support</p>
+        <aside class="notes">Stress the validation boundary. Gemma proposes a graph; deterministic validators decide whether it is safe to persist and render.</aside>
+      </section>
+
+      <section class="slide visual-slide" data-title="Study Room">
+        <header><div><p class="kicker">THE STUDY ROOM</p><h2>A workspace that feels<br />like a companion, not a cockpit.</h2></div><p class="side-copy">Source headings, a flexible canvas, video chapters, and timestamped notes stay visible without competing for attention.</p></header>
+        <div class="study-shot"><img src="assets/study-room-desktop.png" alt="Desktop Study Room with source headings, shared canvas, video panel, and bunny progress" /></div>
+        <p class="source">Design source: GitHub <a href="https://github.com/sneri12pic/GemmaHackathon/issues/4">Issue #4 — StudyRoom</a></p>
+        <aside class="notes">Show the three-column structure: orient on the left, process in the middle, learn on the right. Every panel is optional and the canvas remains primary.</aside>
+      </section>
+
+      <section class="slide" data-title="Gemma in the session">
+        <header><p class="kicker gemma-label">GEMMA ROLE 02</p><h2>Support the next action—<br />without taking over the work.</h2></header>
+        <div class="support-grid">
+          <article><span>Hint</span><h3>Reveal less, not more</h3><p>A small clue grounded in the current node and source.</p></article>
+          <article><span>Explain</span><h3>Try another route</h3><p>Reframe with the learner’s preferred style: analogy, simple terms, or depth.</p></article>
+          <article><span>Quiz</span><h3>Practice retrieval</h3><p>Generate a focused question and evaluate the answer with feedback.</p></article>
+          <article><span>Summarise</span><h3>Close the loop</h3><p>Capture what changed and recommend a sensible next node.</p></article>
+        </div>
+        <div class="prompt-strip"><span>Context in</span><strong>current node + completed prerequisites + retrieved source excerpts + learning preference</strong><span>Useful action out</span></div>
+        <p class="source">Planned API tasks: hint · explain · quiz · answer-check · worked-example · summary · next-node</p>
+        <aside class="notes">Gemma is context-aware but bounded. It receives the current learning context and relevant excerpts—not the entire private document on every call.</aside>
+      </section>
+
+      <section class="slide bunny-slide" data-title="Calm accountability">
+        <div class="bunny-copy">
+          <p class="kicker">CALM ACCOUNTABILITY</p><h2>The bunny is a<br />body double.</h2>
+          <p class="lede">It shares the effort of a focus cycle without showing a threatening countdown.</p>
+          <div class="behavior-list"><p><strong>Working</strong><span>Gently pushes the boulder forward</span></p><p><strong>Paused</strong><span>Stops when the learner stops</span></p><p><strong>Complete</strong><span>Rests and offers a next choice</span></p></div>
+        </div>
+        <div class="bunny-hero"><img src="assets/bunny-boulder.png" alt="Watercolor bunny pushing a boulder" /><div class="calm-track"><span></span><i></i></div></div>
+        <div class="autonomy-callout"><strong>Always in control</strong><p>Start next cycle · Take a break · End session</p></div>
+        <p class="source">Requirements: <a href="https://github.com/sneri12pic/GemmaHackathon/issues/6">#6 10 Min Hook</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/11">#11 Accountability</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/13">#13 Emotional Intervention</a></p>
+        <aside class="notes">The mascot encodes time without displaying time. It is intentionally calm and non-competitive: no XP, streak flame, or penalty for stopping.</aside>
+      </section>
+
+      <section class="slide" data-title="Adaptive support">
+        <header><p class="kicker gemma-label">GEMMA ROLE 03</p><h2>When the learner freezes,<br />offer a smaller door.</h2></header>
+        <div class="adaptive-flow">
+          <article><span class="state-dot neutral"></span><h3>Observe locally</h3><p>No meaningful input for 120 seconds, or repeated signs of friction.</p></article><b>→</b>
+          <article><span class="state-dot pause"></span><h3>Pause quietly</h3><p>The bunny stops. A gentle “?” appears—nothing is forced.</p></article><b>→</b>
+          <article class="gemma-box"><span class="state-dot help"></span><h3>User asks Gemma</h3><p>Gemma breaks the immediate next step into a small, source-grounded action.</p></article><b>→</b>
+          <article><span class="state-dot go"></span><h3>Resume by choice</h3><p>The learner accepts, ignores, or ends the session.</p></article>
+        </div>
+        <div class="trust-line">Detection is deterministic and local. <strong>Gemma is called only after the learner chooses help.</strong></div>
+        <p class="source">Requirements: <a href="https://github.com/sneri12pic/GemmaHackathon/issues/5">#5 Help</a> and <a href="https://github.com/sneri12pic/GemmaHackathon/issues/12">#12 Adaptive pacing</a></p>
+        <aside class="notes">This is the clearest expression of autonomy. The system notices, but it does not diagnose or intervene without permission.</aside>
+      </section>
+
+      <section class="slide" data-title="A picture over time">
+        <header><p class="kicker">VISIBLE PROGRESS</p><h2>A permanent picture of learning—<br />not a streak that can be lost.</h2></header>
+        <div class="heatmap-layout">
+          <div class="tree-graphic" aria-label="Example confidence heatmap tree">
+            <span class="branch b1"></span><span class="branch b2"></span><span class="branch b3"></span><span class="branch b4"></span><span class="branch b5"></span>
+            <i class="node root green"></i><i class="node n1 yellow"></i><i class="node n2 red"></i><i class="node n3 green"></i><i class="node n4 gray"></i><i class="node n5 yellow"></i>
+          </div>
+          <div class="confidence-copy">
+            <div class="legend"><span><i class="red"></i>Struggling</span><span><i class="yellow"></i>Okay</span><span><i class="green"></i>Nailed it</span></div>
+            <h3>Self-report stays visible on the Tree.</h3><p>Each completed node receives a confidence sticker. “Review Weak Spots” dims everything except red nodes.</p>
+            <div class="boundary"><strong>No AI required for the filter.</strong><p>The learner’s explicit signal—not an opaque inference—drives the heatmap and review view.</p></div>
+          </div>
+        </div>
+        <p class="source">Requirements: <a href="https://github.com/sneri12pic/GemmaHackathon/issues/8">#8 Sticker system</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/9">#9 Recap</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/16">#16 Picture over time</a></p>
+        <aside class="notes">The product avoids punitive streaks. Progress accumulates and becomes personal. The user explicitly labels confidence; the product does not secretly score vulnerability.</aside>
+      </section>
+
+      <section class="slide" data-title="Architecture">
+        <header><p class="kicker">TECHNICAL ARCHITECTURE</p><h2>Gemma is powerful because it is bounded.</h2></header>
+        <div class="architecture">
+          <article><span>CLIENT</span><h3>Expo + React Native Web</h3><p>Onboarding · Tree editor · Study Room · local interaction state</p></article><b>⇄</b>
+          <article><span>APPLICATION</span><h3>FastAPI services</h3><p>Documents · roadmaps · study sessions · progress</p></article><b>⇄</b>
+          <article><span>KNOWLEDGE</span><h3>Retrieval layer</h3><p>Page-aware chunks · relevant excerpts · source references</p></article><b>⇄</b>
+          <article class="gemma-box"><span>AI</span><h3>Gemma provider + router</h3><p>Fast interactive tasks · quality structural tasks</p></article>
+        </div>
+        <div class="architecture-foot"><div><strong>Validate every roadmap</strong><span>Cycle checks, stable IDs, bounded branches</span></div><div><strong>Keep keys server-side</strong><span>No model credentials in the client</span></div><div><strong>Send only what matters</strong><span>Retrieved excerpts, not the whole document</span></div></div>
+        <p class="source">Architecture decision record: Expo · TypeScript · FastAPI · PostgreSQL · replaceable AI provider</p>
+        <aside class="notes">The model router lets the application choose a low-latency Gemma path for live help and a higher-quality path for final roadmap synthesis or repair.</aside>
+      </section>
+
+      <section class="slide boundaries" data-title="Gemma boundaries">
+        <header><p class="kicker">WHERE GEMMA IS — AND ISN’T</p><h2>AI for judgment. Product code for control.</h2></header>
+        <div class="boundary-grid">
+          <article class="yes"><p class="mini-label">GEMMA-POWERED</p><ul><li>Source synthesis</li><li>Roadmap and prerequisite proposals</li><li>Alternative explanations and analogies</li><li>Hints and quiz generation</li><li>Answer feedback and misconception suggestions</li><li>Micro-interventions and session summaries</li></ul></article>
+          <article class="no"><p class="mini-label">DETERMINISTIC APP BEHAVIOR</p><ul><li>File validation and access control</li><li>Roadmap graph validation</li><li>Bunny animation and focus-cycle state</li><li>Canvas notes, drawing, undo, and layout</li><li>Idle detection and consent prompt</li><li>Confidence stickers and weak-spot filtering</li></ul></article>
+        </div>
+        <div class="closing-rule">The model suggests. <strong>The application validates.</strong> The learner decides.</div>
+        <aside class="notes">Judges should leave knowing exactly why Gemma is in the product. We use language understanding where rules are brittle and deterministic code where trust and consistency matter.</aside>
+      </section>
+
+      <section class="slide finale" data-title="Demo journey">
+        <div class="final-copy"><p class="kicker">THE DEMO</p><h2>From “I’m stuck”<br />to “I know my next step.”</h2>
+          <ol><li><span>1</span>Upload learning material</li><li><span>2</span>Generate and refine a Tree</li><li><span>3</span>Enter the Study Room</li><li><span>4</span>Ask Gemma when support is wanted</li><li><span>5</span>Mark confidence and keep growing</li></ol>
+          <a class="repo-link" href="https://github.com/sneri12pic/GemmaHackathon">github.com/sneri12pic/GemmaHackathon</a>
+        </div>
+        <div class="final-art"><img src="assets/bunny-boulder.png" alt="Watercolor bunny pushing a boulder" /><p>Keep going,<br /><strong>one step at a time.</strong></p></div>
+        <aside class="notes">Close by returning to the emotional promise. The technology matters because it makes the next step feel possible.</aside>
+      </section>
+    </main>
+
+    <nav class="controls" aria-label="Presentation controls">
+      <button id="previous" type="button" aria-label="Previous slide">←</button>
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+      <span id="counter">1 / 13</span>
+      <button id="notes-toggle" type="button" aria-label="Toggle speaker notes">Notes</button>
+      <button id="fullscreen" type="button" aria-label="Enter fullscreen">⛶</button>
+      <button id="next" type="button" aria-label="Next slide">→</button>
+    </nav>
+    <div class="notes-panel" id="notes-panel" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
