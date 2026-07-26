@@ -70,6 +70,18 @@ blockquote { margin: 4vh 0 0; padding-left: 1.4rem; border-left: 4px solid var(-
 .mobile-mockup { position: absolute; right: 1vw; bottom: -1vh; height: 52vh; max-width: 24vw; object-fit: contain; filter: drop-shadow(0 18px 25px rgba(23,61,51,.24)); }
 .study-shot { height: 61vh; margin-top: 3vh; }
 
+.image-showcase { padding: 0; background: #e7eee3; }
+.image-showcase::after { display: none; }
+.image-frame { position: absolute; inset: 1.4vh 1vw; display: grid; place-items: center; margin: 0; overflow: hidden; border: 1px solid rgba(23,61,51,.14); border-radius: 22px; background: white; box-shadow: var(--shadow); }
+.image-frame img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; }
+.image-caption { position: absolute; z-index: 4; top: 4vh; left: 3vw; display: grid; gap: .25rem; max-width: min(520px, 52vw); padding: .9rem 1.1rem; border: 1px solid rgba(23,61,51,.16); border-radius: 14px; background: rgba(250,249,245,.92); color: var(--forest); box-shadow: 0 8px 24px rgba(23,61,51,.11); backdrop-filter: blur(10px); }
+.image-caption span { color: var(--green-dark); font-size: clamp(9px, .72vw, 12px); font-weight: 900; letter-spacing: .14em; }
+.image-caption strong { font: 600 clamp(15px, 1.15vw, 20px)/1.25 Georgia, serif; }
+.image-source { position: absolute; z-index: 4; left: 3vw; bottom: 4vh; padding: .6rem .8rem; border-radius: 999px; background: rgba(23,61,51,.90); color: white; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-decoration: none; }
+.portrait-showcase .image-frame { background: linear-gradient(110deg, #f4f7f1, #e5eee0); }
+.sketch-showcase .image-frame { background: #f7f5ef; }
+.artwork-showcase .image-frame { background: radial-gradient(circle at 72% 42%, #f5edce 0 16%, transparent 16.2%), linear-gradient(110deg, #fbfaf6, #e8f1e1); }
+
 .two-col { display: grid; grid-template-columns: 1.08fr .92fr; gap: 3vw; margin-top: 5vh; }
 .pipeline-card, .output-card { min-height: 54vh; padding: 3vh 2vw; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
 .pipeline-card { display: grid; grid-template-columns: 1fr; align-content: center; gap: .8vh; }
@@ -171,6 +183,9 @@ blockquote { margin: 4vh 0 0; padding-left: 1.4rem; border-left: 4px solid var(-
 
 @media (max-width: 900px) {
   .slide { padding: 5vh 5vw 10vh; overflow-y: auto; }
+  .image-showcase { padding: 0; overflow: hidden; }
+  .image-frame { inset: 1vh 1vw; }
+  .image-caption { top: 2vh; left: 3vw; right: 3vw; max-width: none; }
   .problem-grid, .support-grid, .boundary-grid, .two-col, .heatmap-layout { grid-template-columns: 1fr; }
   .loop { grid-template-columns: 1fr; gap: .6rem; }.loop .arrow { transform: rotate(90deg); text-align: center; }.loop article { min-height: 0; }
   .visual-slide header { display: block; }.side-copy { max-width: none; }.mockup-stage { height: auto; }.desktop-mockup { height: auto; }.mobile-mockup { display: none; }

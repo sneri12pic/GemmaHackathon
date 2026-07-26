@@ -57,14 +57,25 @@
         <aside class="notes">The important distinction is continuity. This is not a chatbot beside a dashboard; Gemma participates at specific transitions in the learner’s workflow.</aside>
       </section>
 
-      <section class="slide visual-slide" data-title="Create Tree">
-        <header><div><p class="kicker">CREATE TREE</p><h2>Start with a source.<br />Leave with a plan.</h2></div><p class="side-copy">Upload a document or start manually. The user can edit prompts, add nodes, and refine the result before committing.</p></header>
-        <div class="mockup-stage">
-          <img class="desktop-mockup" src="assets/tree-creation-desktop.png" alt="Desktop Create Tree screen with upload controls, prompt controls, and a generated tree preview" />
-          <img class="mobile-mockup" src="assets/tree-creation-mobile.png" alt="Mobile Create Tree screen" />
-        </div>
-        <p class="source">Design source: GitHub <a href="https://github.com/sneri12pic/GemmaHackathon/issues/2">Issue #2 — Tree Structure</a></p>
-        <aside class="notes">Point out that automatic and manual creation converge on the same editable tree. The user never loses authorship of the plan.</aside>
+      <section class="slide image-showcase" data-title="Create Tree — desktop">
+        <figure class="image-frame"><img src="assets/tree-creation-desktop.png" alt="Full desktop Create Tree screen with upload controls, prompt controls, and a generated tree preview" /></figure>
+        <div class="image-caption"><span>CREATE TREE · DESKTOP</span><strong>Start with a source. Leave with a plan.</strong></div>
+        <a class="image-source" href="https://github.com/sneri12pic/GemmaHackathon/issues/2">ISSUE #2</a>
+        <aside class="notes">Show the complete desktop Create Tree design. Automatic and manual creation converge on one editable roadmap, so the learner keeps authorship.</aside>
+      </section>
+
+      <section class="slide image-showcase portrait-showcase" data-title="Create Tree — mobile">
+        <figure class="image-frame"><img src="assets/tree-creation-mobile.png" alt="Full mobile Create Tree screen" /></figure>
+        <div class="image-caption"><span>CREATE TREE · MOBILE</span><strong>The same workflow, designed for a smaller screen.</strong></div>
+        <a class="image-source" href="https://github.com/sneri12pic/GemmaHackathon/issues/2">ISSUE #2</a>
+        <aside class="notes">The full mobile creation flow preserves upload, generation, preview, and manual editing without shrinking the design into a desktop overlay.</aside>
+      </section>
+
+      <section class="slide image-showcase portrait-showcase" data-title="Learning Tree — mobile">
+        <figure class="image-frame"><img src="assets/tree-overview-mobile.png" alt="Full mobile learning Tree screen" /></figure>
+        <div class="image-caption"><span>LEARNING TREE · MOBILE</span><strong>The roadmap becomes a visible path through the material.</strong></div>
+        <a class="image-source" href="https://github.com/sneri12pic/GemmaHackathon/issues/2">ISSUE #2</a>
+        <aside class="notes">Use this complete Tree view to connect Gemma's generated prerequisite structure to the learner-facing roadmap.</aside>
       </section>
 
       <section class="slide" data-title="Gemma builds the roadmap">
@@ -88,11 +99,25 @@
         <aside class="notes">Stress the validation boundary. Gemma proposes a graph; deterministic validators decide whether it is safe to persist and render.</aside>
       </section>
 
-      <section class="slide visual-slide" data-title="Study Room">
-        <header><div><p class="kicker">THE STUDY ROOM</p><h2>A workspace that feels<br />like a companion, not a cockpit.</h2></div><p class="side-copy">Source headings, a flexible canvas, video chapters, and timestamped notes stay visible without competing for attention.</p></header>
-        <div class="study-shot"><img src="assets/study-room-desktop.png" alt="Desktop Study Room with source headings, shared canvas, video panel, and bunny progress" /></div>
-        <p class="source">Design source: GitHub <a href="https://github.com/sneri12pic/GemmaHackathon/issues/4">Issue #4 — StudyRoom</a></p>
-        <aside class="notes">Show the three-column structure: orient on the left, process in the middle, learn on the right. Every panel is optional and the canvas remains primary.</aside>
+      <section class="slide image-showcase sketch-showcase" data-title="Study Room — first sketch">
+        <figure class="image-frame"><img src="assets/study-room-sketch.png" alt="Full original Study Room rough sketch" /></figure>
+        <div class="image-caption"><span>STUDY ROOM · FIRST SKETCH</span><strong>The original idea: notes, canvas, video, and calm company.</strong></div>
+        <a class="image-source" href="https://github.com/sneri12pic/GemmaHackathon/issues/4">ISSUE #4</a>
+        <aside class="notes">The rough sketch establishes the core layout before visual polish: navigation, flexible notes, the central canvas, video context, and the bunny progress metaphor.</aside>
+      </section>
+
+      <section class="slide image-showcase" data-title="Study Room — desktop">
+        <figure class="image-frame"><img src="assets/study-room-desktop.png" alt="Full desktop Study Room with source headings, shared canvas, video panel, and bunny progress" /></figure>
+        <div class="image-caption"><span>STUDY ROOM · DESKTOP</span><strong>A workspace that feels like a companion, not a cockpit.</strong></div>
+        <a class="image-source" href="https://github.com/sneri12pic/GemmaHackathon/issues/4">ISSUE #4</a>
+        <aside class="notes">Show the complete three-column structure: orient on the left, process in the middle, and learn on the right. Every panel is optional and the canvas remains primary.</aside>
+      </section>
+
+      <section class="slide image-showcase portrait-showcase" data-title="Study Room — mobile">
+        <figure class="image-frame"><img src="assets/study-room-mobile.png" alt="Full mobile Study Room screen" /></figure>
+        <div class="image-caption"><span>STUDY ROOM · MOBILE</span><strong>The companion workspace remains focused and portable.</strong></div>
+        <a class="image-source" href="https://github.com/sneri12pic/GemmaHackathon/issues/4">ISSUE #4</a>
+        <aside class="notes">The full mobile design keeps the active canvas and learning context usable without reproducing the desktop's entire panel density.</aside>
       </section>
 
       <section class="slide" data-title="Gemma in the session">
@@ -118,6 +143,12 @@
         <div class="autonomy-callout"><strong>Always in control</strong><p>Start next cycle · Take a break · End session</p></div>
         <p class="source">Requirements: <a href="https://github.com/sneri12pic/GemmaHackathon/issues/6">#6 10 Min Hook</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/11">#11 Accountability</a>, <a href="https://github.com/sneri12pic/GemmaHackathon/issues/13">#13 Emotional Intervention</a></p>
         <aside class="notes">The mascot encodes time without displaying time. It is intentionally calm and non-competitive: no XP, streak flame, or penalty for stopping.</aside>
+      </section>
+
+      <section class="slide image-showcase artwork-showcase" data-title="Bunny companion — full artwork">
+        <figure class="image-frame"><img src="assets/bunny-boulder.png" alt="Full watercolor artwork of the bunny pushing a boulder" /></figure>
+        <div class="image-caption"><span>CALM ACCOUNTABILITY · FULL ARTWORK</span><strong>Keep going, one step at a time.</strong></div>
+        <aside class="notes">Pause on the full artwork. The bunny is the visual metaphor for shared effort: persistent, gentle, and never punitive.</aside>
       </section>
 
       <section class="slide" data-title="Adaptive support">
@@ -186,7 +217,7 @@
     <nav class="controls" aria-label="Presentation controls">
       <button id="previous" type="button" aria-label="Previous slide">←</button>
       <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-      <span id="counter">1 / 13</span>
+      <span id="counter">1 / 18</span>
       <button id="notes-toggle" type="button" aria-label="Toggle speaker notes">Notes</button>
       <button id="fullscreen" type="button" aria-label="Enter fullscreen">⛶</button>
       <button id="next" type="button" aria-label="Next slide">→</button>

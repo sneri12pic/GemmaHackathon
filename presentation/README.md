@@ -16,4 +16,7 @@ interactive deck is self-contained and does not require a build step.
 
 The narrative and feature claims are based on the repository architecture document and GitHub Issues [#2](https://github.com/sneri12pic/GemmaHackathon/issues/2) through [#16](https://github.com/sneri12pic/GemmaHackathon/issues/16). The product mockups come from the attachments on Issues [#2](https://github.com/sneri12pic/GemmaHackathon/issues/2) and [#4](https://github.com/sneri12pic/GemmaHackathon/issues/4).
 
+Every image attached to Issues #2 and #4 is included on its own uncropped,
+full-slide showcase, alongside the complete bunny artwork.
+
 The deck distinguishes Gemma-powered work from deterministic application behavior so the AI contribution and trust boundaries remain clear.
