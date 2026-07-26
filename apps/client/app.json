@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "web": { "bundler": "metro", "output": "single" },
-    "plugins": ["expo-router"],
+    "plugins": ["expo-router", "expo-document-picker"],
     "experiments": { "typedRoutes": true }
   }
 }

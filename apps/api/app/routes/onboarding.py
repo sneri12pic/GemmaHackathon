@@ -1,18 +1,19 @@
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Request, Response, status
 
-from app.repositories.in_memory_onboarding_repository import InMemoryOnboardingRepository
 from app.schemas.onboarding import (
-    CreateOnboardingSessionRequest, OnboardingSessionResponse, RoadmapGenerationResponse,
-    UpdateOnboardingPreferencesRequest, UpdateOnboardingSourceRequest,
+    CreateOnboardingSessionRequest,
+    OnboardingSessionResponse,
+    RoadmapGenerationResponse,
+    UpdateOnboardingPreferencesRequest,
+    UpdateOnboardingSourceRequest,
 )
 from app.services.onboarding_service import OnboardingService
 
 router = APIRouter(prefix="/onboarding-sessions", tags=["onboarding"])
-_service = OnboardingService(InMemoryOnboardingRepository())
 
 
-def get_onboarding_service() -> OnboardingService:
-    return _service
+def get_onboarding_service(request: Request) -> OnboardingService:
+    return request.app.state.onboarding_service
 
 
 @router.post("", response_model=OnboardingSessionResponse, status_code=status.HTTP_201_CREATED)
@@ -27,7 +28,10 @@ async def create_session(
 
 
 @router.get("/{session_id}", response_model=OnboardingSessionResponse)
-async def get_session(session_id: str, service: OnboardingService = Depends(get_onboarding_service)) -> dict[str, object]:
+async def get_session(
+    session_id: str,
+    service: OnboardingService = Depends(get_onboarding_service),
+) -> dict[str, object]:
     return service.get(session_id)
 
 
@@ -49,8 +53,19 @@ async def update_preferences(
     return service.set_preferences(session_id, payload.preferences)
 
 
-@router.post("/{session_id}/roadmap-generations", response_model=RoadmapGenerationResponse, status_code=status.HTTP_202_ACCEPTED)
+@router.post(
+    "/{session_id}/roadmap-generations",
+    response_model=RoadmapGenerationResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+)
 async def create_roadmap_generation(
-    session_id: str, service: OnboardingService = Depends(get_onboarding_service)
+    session_id: str,
+    response: Response,
+    background_tasks: BackgroundTasks,
+    service: OnboardingService = Depends(get_onboarding_service),
 ) -> dict[str, object]:
-    return service.queue_roadmap_generation(session_id)
+    generation, created = service.queue_roadmap_generation(session_id)
+    response.headers["Location"] = f"/api/v1/roadmap-generations/{generation['id']}"
+    if created:
+        background_tasks.add_task(service.run_generation, generation["id"])
+    return generation

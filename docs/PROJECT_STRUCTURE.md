@@ -1,32 +1,51 @@
 # Project structure
 
-The implementation follows the technical architecture decision record.
+GemmaHackathon is a pnpm workspace with an Expo client, a FastAPI service, and shared platform-neutral packages. The implementation follows the decisions in [`GemmaHackathon_Technical_Architecture_and_Model_Strategy.md`](./GemmaHackathon_Technical_Architecture_and_Model_Strategy.md).
 
 ```text
-apps/client/       Expo + React Native Web application
-  app/             Expo Router routes
-  features/        Screens, components, view models, APIs, models, validators
-  src/theme/       React Native design-token adapter
-apps/api/          FastAPI service boundary
-packages/contracts Shared TypeScript domain contracts and graph validation
-packages/design-system Platform-neutral design tokens
+apps/
+  client/                 Expo + React Native Web application
+    app/                  Expo Router route entries
+    features/             Feature-owned views, view models, state, APIs, and models
+    src/theme/            React Native adapter for shared design tokens
+  api/                    FastAPI service
+    app/routes/           HTTP transport only
+    app/services/         Onboarding and generation use cases
+    app/repositories/     Persistence and upload adapters
+    app/schemas/          Pydantic HTTP/domain schemas
+    app/ai/               Gemma provider and deterministic development provider
+    app/domain/           Roadmap DAG validation
+    tests/                Unit and HTTP integration tests
+packages/
+  contracts/              Canonical TypeScript roadmap schema and DAG validation
+  design-system/          Platform-neutral colour, spacing, and typography tokens
+docs/                     Architecture, API, setup, and design-system documentation
 ```
 
 ## State ownership
 
-- Zustand: onboarding draft, selected node, editor mode, unsaved edits, and panel preferences.
-- TanStack Query: roadmaps, documents, study sessions, learner progress, and AI mutation state.
-- `@gemma/contracts`: the validated roadmap DAG used by manual and generated flows.
+- Zustand owns the resumable, device-local onboarding draft and transient UI state.
+- TanStack Query owns documents, onboarding sessions, generation jobs, roadmaps, and mutation/polling state returned by the API.
+- `@gemma/contracts` owns the canonical roadmap DAG used by manual and Gemma-generated flows.
+- FastAPI services own workflow transitions; route handlers only translate HTTP requests and responses.
+- Repository interfaces isolate durable local development storage from future PostgreSQL and object-storage adapters.
 
-## Running the client
+## Roadmap validation boundary
 
-1. Enable Corepack, then run `pnpm install` from the repository root.
-2. Run `pnpm dev:web` for the browser or `pnpm dev` to choose a target.
+Untrusted roadmap JSON must first pass `roadmapSchema`, then `validateRoadmapGraph`, before it is persisted or rendered. The graph validator enforces unique IDs, valid endpoints, declared roots, reachability, acyclicity, no duplicate relationships, source traceability, and configurable depth/branch limits. The default limits are 12 edges of depth and 8 direct children per node.
 
-The current route is the first onboarding step. Its Continue action is intentionally not wired to navigation yet; the next onboarding routes should be added only once their product copy and acceptance criteria are agreed.
+The backend mirrors these invariants with Pydantic and Python graph validation. The TypeScript package is the client-side contract, while the API response documented in [`ONBOARDING.md`](./ONBOARDING.md) is the integration boundary between the two runtimes.
 
-## Onboarding REST resources
+## Common workspace commands
 
-`POST /api/v1/onboarding-sessions` creates a draft. Update its source and preferences with `PUT /api/v1/onboarding-sessions/{id}/source` and `PUT /api/v1/onboarding-sessions/{id}/preferences`. Finally, `POST /api/v1/onboarding-sessions/{id}/roadmap-generations` queues the Gemma-backed Tree build and returns `202 Accepted`.
+Run these from the repository root after installing Node.js 20 or newer:
 
-Uploaded source files use `POST /api/v1/documents`; pass the returned ID as a `document` source in the onboarding session. This MVP keeps storage and processing behind the endpoint boundary, ready to be replaced by object storage and the ingestion service.
+```powershell
+corepack pnpm install
+corepack pnpm typecheck
+corepack pnpm lint
+corepack pnpm test
+corepack pnpm dev:web
+```
+
+Use `corepack pnpm test:contracts` to run only the shared roadmap schema and graph-invariant suite. See [`ONBOARDING.md`](./ONBOARDING.md) for the API environment, endpoint payloads, and end-to-end run instructions.

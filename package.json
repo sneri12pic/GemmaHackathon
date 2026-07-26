@@ -4,10 +4,12 @@
   "private": true,
   "packageManager": "pnpm@10.13.1",
   "scripts": {
-    "dev": "pnpm --filter @gemma/client start",
-    "dev:web": "pnpm --filter @gemma/client web",
-    "typecheck": "pnpm --filter @gemma/client typecheck && pnpm --filter @gemma/contracts typecheck",
-    "lint": "pnpm --filter @gemma/client lint",
-    "test": "pnpm --filter @gemma/client test"
+    "dev": "corepack pnpm --filter @gemma/client start",
+    "dev:web": "corepack pnpm --filter @gemma/client web",
+    "build:web": "corepack pnpm --filter @gemma/client exec expo export --platform web",
+    "typecheck": "corepack pnpm --filter @gemma/client typecheck && corepack pnpm --filter @gemma/contracts typecheck",
+    "lint": "corepack pnpm --filter @gemma/client lint",
+    "test": "corepack pnpm --filter @gemma/contracts test && corepack pnpm --filter @gemma/client test",
+    "test:contracts": "corepack pnpm --filter @gemma/contracts test"
   }
 }
